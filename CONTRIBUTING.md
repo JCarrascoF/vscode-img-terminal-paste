@@ -29,7 +29,7 @@
 - `patch` (`0.1.x`): bug fixes or minor compatibility adjustments.
 - `minor` (`0.x.0`): backward-compatible features or configuration options.
 - `major` (`1.0.0`, `2.0.0`): first stable release or breaking changes (e.g., default keybinding or minimum VS Code version).
-- No bump: changes affecting only `README.md`, docs, or `.github/`.
+- No bump required: changes affecting only `README.md`, docs, or `.github/`, unless a new release is intentionally cut (e.g., to update the published Marketplace README/icon or trigger a release).
 
 ### Release Flow
 
