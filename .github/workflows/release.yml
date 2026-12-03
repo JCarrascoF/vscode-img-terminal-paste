@@ -40,10 +40,14 @@ jobs:
       - name: Package VSIX
         run: npm run package
       - name: Publish to Visual Studio Marketplace
-        if: ${{ secrets.VSCE_PAT != '' }}
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: npx --yes @vscode/vsce publish --packagePath *.vsix
+        run: |
+          if [ -z "$VSCE_PAT" ]; then
+            echo "::error::VSCE_PAT not configured, cannot publish to Visual Studio Marketplace"
+            exit 1
+          fi
+          npx --yes @vscode/vsce publish --packagePath *.vsix
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
