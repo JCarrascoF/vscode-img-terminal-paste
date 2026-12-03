@@ -4,7 +4,7 @@
 
 1. Symlink the repo into your VS Code extensions folder:
    ```bash
-   ln -s "$(pwd)" ~/.vscode/extensions/local.img-terminal-paste-0.1.0
+   ln -s "$(pwd)" ~/.vscode/extensions/jcarrascof.img-terminal-paste-0.1.0
    ```
 2. Reload VS Code (`Cmd+Shift+P` → `Developer: Reload Window`) after making changes.
 3. Validate syntax and packaging before committing:
@@ -33,16 +33,19 @@
 
 ### Release Flow
 
-1. On the PR branch (as the final commit before merging, **without** creating a git tag):
+1. After merging feature/fix PRs into `main`, create a dedicated bump branch from `main` (e.g. `chore/bump-vX.Y.Z`) and open a PR (**without** creating a git tag):
    ```bash
+   git checkout main && git pull
+   git checkout -b chore/bump-vX.Y.Z
    npm version <patch|minor|major> --no-git-tag-version
-   git add package.json
+   # Update CHANGELOG.md with the release notes for vX.Y.Z
+   git add package.json CHANGELOG.md
    git commit -m "chore(release): bump to vX.Y.Z"
    ```
-2. After merging the PR into `main`, tag and push from `main`:
+2. After merging the bump PR into `main`, tag and push from `main`:
    ```bash
    git checkout main && git pull
    git tag vX.Y.Z
    git push origin vX.Y.Z
    ```
-3. Pushing a `v*` tag triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds the `.vsix` and publishes a GitHub Release automatically.
+3. Pushing a `v*` tag triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds the `.vsix`, publishes to the Visual Studio Marketplace (when `VSCE_PAT` is configured), and creates a GitHub Release automatically.

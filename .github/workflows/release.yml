@@ -18,6 +18,11 @@ jobs:
           node-version: '20'
       - name: Package VSIX
         run: npm run package
+      - name: Publish to Visual Studio Marketplace
+        if: ${{ secrets.VSCE_PAT != '' }}
+        env:
+          VSCE_PAT: ${{ secrets.VSCE_PAT }}
+        run: npx --yes @vscode/vsce publish --packagePath *.vsix
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
