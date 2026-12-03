@@ -42,10 +42,4 @@
    git add package.json CHANGELOG.md
    git commit -m "chore(release): bump to vX.Y.Z"
    ```
-2. After merging the bump PR into `main`, tag and push from `main`:
-   ```bash
-   git checkout main && git pull
-   git tag vX.Y.Z
-   git push origin vX.Y.Z
-   ```
-3. Pushing a `v*` tag triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds the `.vsix`, publishes to the Visual Studio Marketplace (when `VSCE_PAT` is configured), and creates a GitHub Release automatically.
+2. Merging the bump PR into `main` automatically creates and pushes the `vX.Y.Z` tag and triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds the `.vsix`, publishes to the Visual Studio Marketplace (when `VSCE_PAT` is configured), and creates a GitHub Release. The `push: tags: 'v*'` trigger remains as a fallback for manual tag pushes.
