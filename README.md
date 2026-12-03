@@ -21,7 +21,7 @@ A diferencia de otras extensiones que guardan las imágenes del portapapeles en 
 Cuando pulsas `Cmd+V` dentro de la terminal integrada de VS Code (`terminalFocus && !terminalFindFocused`):
 
 1. **Texto en el portapapeles:** Ejecuta el comando estándar `workbench.action.terminal.paste`.
-2. **Sin texto, con imagen en el portapapeles:** Comprueba el portapapeles de macOS mediante `osascript -e 'clipboard info'` buscando datos de imagen (`PNGf`, `TIFF`, `JPEG`, `GIFf`) y reenvía `Ctrl+V` (`\x16`) a la terminal activa.
+2. **Sin texto, con imagen en el portapapeles:** Comprueba el portapapeles de macOS mediante `osascript -e 'clipboard info'` buscando datos de imagen (`PNG`, `TIFF`, `JPEG`, `GIF`, `BMP`, `HEIC`, `HEIF`) y reenvía `Ctrl+V` (`\x16`) a la terminal activa.
 3. **Cualquier otro caso:** Recurre a `workbench.action.terminal.paste`.
 
 No se escriben archivos en tu repositorio ni hace falta modificar `.gitignore`.
@@ -35,6 +35,8 @@ No se escriben archivos en tu repositorio ni hace falta modificar `.gitignore`.
 ## Instalación
 
 ### Desde Visual Studio Marketplace
+
+> La publicación en el Marketplace está pendiente del primer lanzamiento.
 
 1. Abre la vista de **Extensiones** en VS Code (`Cmd+Shift+X`).
 2. Busca **Img Terminal Paste** (`JCarrascoF.img-terminal-paste`) y haz clic en **Install**.

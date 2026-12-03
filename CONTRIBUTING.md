@@ -4,7 +4,7 @@
 
 1. Symlink the repo into your VS Code extensions folder:
    ```bash
-   ln -s "$(pwd)" ~/.vscode/extensions/local.img-terminal-paste-0.1.0
+   ln -s "$(pwd)" ~/.vscode/extensions/jcarrascof.img-terminal-paste-0.1.0
    ```
 2. Reload VS Code (`Cmd+Shift+P` → `Developer: Reload Window`) after making changes.
 3. Validate syntax and packaging before committing:
