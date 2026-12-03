@@ -2,6 +2,13 @@
 
 All notable changes to **Img Terminal Paste** will be documented in this file.
 
+## [0.1.2] - 2026-12-03
+
+### Changed
+
+- Update extension icon.
+- Upgrade release workflow actions to Node 24 (`actions/checkout` v6, `actions/setup-node` v6, `softprops/action-gh-release` v3).
+
 ## [0.1.1] - 2026-12-03
 
 ### Changed
