@@ -2,7 +2,7 @@
   "name": "img-terminal-paste",
   "displayName": "Img Terminal Paste",
   "description": "In the VS Code integrated terminal on macOS, Cmd+V pastes text normally or forwards Ctrl+V when the clipboard contains an image.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "JCarrascoF",
   "icon": "icon.png",
   "license": "MIT",
