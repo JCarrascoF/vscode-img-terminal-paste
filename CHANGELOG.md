@@ -2,6 +2,15 @@
 
 All notable changes to **Img Terminal Paste** will be documented in this file.
 
+## [0.1.1] - 2026-12-03
+
+### Changed
+
+- Add extension icon to README header.
+- Align install instructions with marketplace publisher.
+- Publish the release automatically when a bump PR is merged.
+- Fail the marketplace publish step when `VSCE_PAT` is not configured.
+
 ## [0.1.0] - 2026-12-03
 
 ### Added
