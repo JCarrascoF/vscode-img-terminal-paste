@@ -2,6 +2,12 @@
 
 All notable changes to **Img Terminal Paste** will be documented in this file.
 
+## [0.1.3] - 2026-12-04
+
+### Fixed
+
+- Detect additional clipboard image types (`WEBP`, `AVIF`, `JP2`, `TPIC`, `PICT` and `«class …»`/`… picture` formats) so more image payloads are forwarded to terminal TUIs via `Ctrl+V`.
+
 ## [0.1.2] - 2026-12-03
 
 ### Changed
