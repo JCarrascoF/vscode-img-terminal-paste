@@ -21,7 +21,7 @@ Unlike extensions that save clipboard images into your project folder and insert
 When you press `Cmd+V` inside the VS Code integrated terminal (`terminalFocus && !terminalFindFocused`):
 
 1. **Text in clipboard:** Runs the standard `workbench.action.terminal.paste` command.
-2. **No text, image in clipboard:** Checks the macOS clipboard via `osascript -e 'clipboard info'` for image data (`PNG`, `TIFF`, `JPEG`, `GIF`, `BMP`, `HEIC`, `HEIF`) and forwards `Ctrl+V` (`\x16`) to the active terminal.
+2. **No text, image in clipboard:** Checks the macOS clipboard via `osascript -e 'clipboard info'` for image data (`PNG`, `TIFF`, `JPEG`, `GIF`, `BMP`, `HEIC`, `HEIF`, `WEBP`, `AVIF`, `JP2`, `TPIC`, `PICT`) and forwards `Ctrl+V` (`\x16`) to the active terminal.
 3. **Anything else:** Falls back to `workbench.action.terminal.paste`.
 
 No files are written to your repository, and no `.gitignore` changes are needed.

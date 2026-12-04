@@ -21,7 +21,7 @@ A diferencia de otras extensiones que guardan las imágenes del portapapeles en 
 Cuando pulsas `Cmd+V` dentro de la terminal integrada de VS Code (`terminalFocus && !terminalFindFocused`):
 
 1. **Texto en el portapapeles:** Ejecuta el comando estándar `workbench.action.terminal.paste`.
-2. **Sin texto, con imagen en el portapapeles:** Comprueba el portapapeles de macOS mediante `osascript -e 'clipboard info'` buscando datos de imagen (`PNG`, `TIFF`, `JPEG`, `GIF`, `BMP`, `HEIC`, `HEIF`) y reenvía `Ctrl+V` (`\x16`) a la terminal activa.
+2. **Sin texto, con imagen en el portapapeles:** Comprueba el portapapeles de macOS mediante `osascript -e 'clipboard info'` buscando datos de imagen (`PNG`, `TIFF`, `JPEG`, `GIF`, `BMP`, `HEIC`, `HEIF`, `WEBP`, `AVIF`, `JP2`, `TPIC`, `PICT`) y reenvía `Ctrl+V` (`\x16`) a la terminal activa.
 3. **Cualquier otro caso:** Recurre a `workbench.action.terminal.paste`.
 
 No se escriben archivos en tu repositorio ni hace falta modificar `.gitignore`.
