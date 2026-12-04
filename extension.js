@@ -1,7 +1,8 @@
 const vscode = require('vscode');
 const { execFile } = require('child_process');
 
-const IMAGE_TYPES_REGEX = /^(\"|')?\\s*(public\\.)?(png|tiff|jpeg|gif|bmp|heic|heif)\\s*(\"|')?$/i;
+const IMAGE_TYPES_REGEX =
+  /^(?:«class\s+(?:PNGf|TIFF|JPEG|GIFf|BMP|AVIF|jp2|TPIC|HEIC|heif|WEBP)\s*»|(?:TIFF|JPEG|GIF|PICT)\s+picture|['"]?(?:public\.)?(?:png|tiff|jpeg|gif|bmp|heic|heif|webp)['"]?)$/i;
 
 /**
  * Checks whether the macOS clipboard currently holds image data.
